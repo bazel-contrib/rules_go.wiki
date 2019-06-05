@@ -5,10 +5,11 @@
 * Create a source archive. `git archive --output=rules_go-0.6.0.tar.gz master`.
   * Note: we create source archives ourselves instead of relying on the GitHub downloads. In the past, changes on the GitHub backend have caused source archives to change so that the sha256 sum no longer matches.
 * Create a sha256 sum. `sha256sum rules_go-0.6.0.tar.gz | tee rules_go-0.6.0.tar.gz.sha256`
+* Copy the source archive and sha256 to the bazel-mirror: `gsutil cp rules_go-0.6.0.tar.gz rules_go-0.6.0.tar.gz.sha256 gs://bazel-mirror/github.com/bazelbuild/rules_go/releases/download/0.6.0/`
 * Create a draft of the release notes from the [Releases page](https://github.com/bazelbuild/rules_go/releases).
   * The release name and tag should be the version number.
   * The release notes should mention new features and significant bugfixes
-  * The release notes should also include WORKSPACE boilerplate and a link to the source archive. Be sure to include the sha256 sum.
+  * The release notes should also include WORKSPACE boilerplate and a link to the source archive. Be sure to include the sha256 sum. Make sure `urls` lists both the GitHub and bazel-mirror copy of the archive.
   * Attach the source archive and sha256 file.
   * Mark the release as "Pre-release".
   * Save a draft; DO NOT publish yet.
