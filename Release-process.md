@@ -1,4 +1,4 @@
-## Major releases
+## Minor releases (0.X.0)
 
 * Decide on a new version number. The first digit should be zero until we decide we're stable enough to be 1.0. The second digit should be incremented (and the third digit set to 0) for releases from `master` with new features. The third digit should be incremented for bugfix releases (generally these are cherry-picks on top of an older release).
 * Ensure that `RULES_GO_VERSION` in go/def.bzl matches the version you decided on. This can be bumped to a new number any time after a release; it just needs to match when a release is tagged.
@@ -22,13 +22,13 @@
 * Publish the release, *then* merge the README PR. Try to do this close together.
 * E-mail the release notes to bazel-go-discuss.
 
-## Minor releases
+## Patch releases (0.X.Y)
 
 The procedure for minor releases is mostly the same as major releases, with a few important differences.
 
 * Minor releases are tagged from a release branch, not master. The release branch should have a name like `release-0.10` and should start at a major release tag (like `0.10.0`).
-  * Commits are cherry-picked to this branch. Review is only needed if there are significant differences with backporting.
-  * Travis CI will test pushes to release branches automatically. Check https://travis-ci.org/bazelbuild/rules_go after you push.
+  * Commits are cherry-picked to this branch. Review is only needed if there are significant differences with backporting. The branch may be pushed to the origin repo manually.
+  * BuildKite will automatically run CI on pushes to branches in the main repo. Confirm that tests pass at  https://buildkite.com/bazel/rules-go-golang before proceeding.
 * Release notes should contain a list of bug fixes (not normally included in major releases) and WORKSPACE boilerplate.
-* The boilerplate code in README.rst only needs to be updated if this is a release on the latest major branch. An announcement should be added to README.rst in any cases.
+* The boilerplate code in README.rst only needs to be updated for the latest release branch. An announcement should be added to README.rst in any case.
 * README.rst is updated on the `master` branch, not on the release branch.
