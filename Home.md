@@ -1,4 +1,6 @@
-# Contents
-
-* Design
-  * [[Go tool compatability]]
+* [[Deprecation schedule]]
+* [[Editor and tool integration]]
+* [[Go tool compatibility]]
+* [[Release process]]
+* [[Roadmap]]
+* [[Updating dependencies]]
