@@ -1,6 +1,3 @@
-Deprecation schedule
-====================
-
 .. _Gazelle: https://github.com/bazelbuild/bazel-gazelle
 .. _gazelle fix: https://github.com/bazelbuild/bazel-gazelle#fix-command-transformations
 .. _nogo: /go/nogo.rst
