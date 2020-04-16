@@ -1,4 +1,4 @@
-# Go tool compatability
+# Go tool compatibility
 
 This is a list of all the capabilities of the go tool, and what they map to in the bazel world.
 This is both a mapping for documentation and a list of things that still need to be done.
