@@ -4,6 +4,7 @@
 .. _officially supported: https://golang.org/doc/devel/release.html#policy
 .. _proto rules: /proto/core.rst
 .. _bazelbuild/bazel-bazelle#186: https://github.com/bazelbuild/bazel-gazelle/issues/186
+.. _#2473: https://github.com/bazelbuild/rules_go/issues/2473
 
 This document lists public interfaces and features that are deprecated and will
 be removed soon, as well as features that have already been removed. For each
@@ -37,6 +38,18 @@ Deprecated features
   toolchain dependency of type ``@io_bazel_rules_go//go:toolchain``. Add a label
   attribute named ``_go_context_data`` that defaults to
   ``@io_bazelrules_go//:go_context_data``.
+|
+| **go_tool_library rule**
+| **Deprecated in:** 0.23.0
+| **To be removed in:** 0.24.0
+| **Rationale:** This rule was exposed in the public API in order to break
+  a cyclic dependency building ``nogo`` binaries. Since `#2473`_, ``nogo``
+  binaries can depend on regular ``go_library`` packages, so there's no need
+  for a parallel graph of ``go_tool_library`` targets. As such,
+  ``go_tool_library`` is redundant with ``go_library`` and should not be used.
+| **Migration:** Use ``go_library`` instead of ``go_tool_library``. Existing
+  ``go_tool_library`` targets in ``org_golang_x_tools`` will be replaced with
+  aliases.
 
 Removed features
 ----------------
