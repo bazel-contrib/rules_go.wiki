@@ -17,7 +17,7 @@ Deprecated features
 
 | **All --features and --define flags**
 | **Deprecated in:** 0.23.0
-| **To be removed in:** 0.24.0
+| **To be removed in:** 0.25.0
 | **Rationale:** These flags have been replaced by Starlark build setting flags
   such as ``--@io_bazel_rules_go//go/config:race``. ``--features`` and ``--define``
   flags do not trigger configuration changes, and they won't work with
@@ -27,7 +27,7 @@ Deprecated features
 |
 | **go_rule wrapper**
 | **Deprecated in:** 0.21.0
-| **To be removed in:** 0.24.0
+| **To be removed in:** 0.25.0
 | **Rationale:** A Bazel compatibility change, possibly
   ``--incompatible_remap_main_repo``, changed how default labels are interpreted
   in rule definitions. Labels without explicit workspace names are now
@@ -41,7 +41,7 @@ Deprecated features
 |
 | **go_tool_library rule**
 | **Deprecated in:** 0.23.0
-| **To be removed in:** 0.24.0
+| **To be removed in:** 0.25.0
 | **Rationale:** This rule was exposed in the public API in order to break
   a cyclic dependency building ``nogo`` binaries. Since `#2473`_, ``nogo``
   binaries can depend on regular ``go_library`` packages, so there's no need
