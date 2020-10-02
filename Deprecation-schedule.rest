@@ -12,6 +12,18 @@ item in this document, the deprecation rationale is listed, along with the last
 supported rules_go release and the release when the functionality is scheduled
 to be removed.
 
+Supported Go versions
+---------------------
+
+The Go Team provides support for the current and previous minor versions of Go.
+For example, if Go 1.15 is the current version, then 1.15 and 1.14 are supported.
+Only supported versions receive bug fixes and security updates, so users are
+strongly encouraged to update to those versions.
+
+Each minor version of rules_go only supports the minor versions of Go that were
+supported at the time of release. rules_go may break compatibility with older
+versions.
+
 Deprecated features
 -------------------
 
@@ -41,11 +53,11 @@ Deprecated features
 |
 | **go_tool_library rule**
 | **Deprecated in:** 0.23.0
-| **To be removed in:** 0.25.0
+| **To be removed in:** After `#2473`_ is resolved.
 | **Rationale:** This rule was exposed in the public API in order to break
-  a cyclic dependency building ``nogo`` binaries. Since `#2473`_, ``nogo``
-  binaries can depend on regular ``go_library`` packages, so there's no need
-  for a parallel graph of ``go_tool_library`` targets. As such,
+  a cyclic dependency building ``nogo`` binaries. When `#2473`_ is resolved,
+  ``nogo`` binaries can depend on regular ``go_library`` packages, so there's
+  no need for a parallel graph of ``go_tool_library`` targets. As such,
   ``go_tool_library`` is redundant with ``go_library`` and should not be used.
 | **Migration:** Use ``go_library`` instead of ``go_tool_library``. Existing
   ``go_tool_library`` targets in ``org_golang_x_tools`` will be replaced with
