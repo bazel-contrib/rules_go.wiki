@@ -5,6 +5,7 @@
 .. _proto rules: /proto/core.rst
 .. _bazelbuild/bazel-bazelle#186: https://github.com/bazelbuild/bazel-gazelle/issues/186
 .. _#2473: https://github.com/bazelbuild/rules_go/issues/2473
+.. _toolchain API: /go/toolchains.rst
 
 This document lists public interfaces and features that are deprecated and will
 be removed soon, as well as features that have already been removed. For each
@@ -27,29 +28,15 @@ versions.
 Deprecated features
 -------------------
 
-| **All --features and --define flags**
-| **Deprecated in:** 0.23.0
-| **To be removed in:** 0.25.0
-| **Rationale:** These flags have been replaced by Starlark build setting flags
-  such as ``--@io_bazel_rules_go//go/config:race``. ``--features`` and ``--define``
-  flags do not trigger configuration changes, and they won't work with
-  ``config_setting`` or ``select``.
-| **Migration:** When invoking Bazel, use flags like
-  ``--@io_bazel_rules_go//go/config:race`` instead of ``--features=race``.
-|
-| **go_rule wrapper**
-| **Deprecated in:** 0.21.0
-| **To be removed in:** 0.25.0
-| **Rationale:** A Bazel compatibility change, possibly
-  ``--incompatible_remap_main_repo``, changed how default labels are interpreted
-  in rule definitions. Labels without explicit workspace names are now
-  considered to be inside the workspace of the file containing the call
-  to ``rule``. When ``go_rule`` is used, that's ``@io_bazel_rules_go``, which
-  is probably unexpected and unwanted for most users.
-| **Migration:** Instead of using ``go_rule``, use the native ``rule``. Add a
-  toolchain dependency of type ``@io_bazel_rules_go//go:toolchain``. Add a label
-  attribute named ``_go_context_data`` that defaults to
-  ``@io_bazelrules_go//:go_context_data``.
+| **go_info rule**
+| **Deprecated in:** 0.25.1
+| **To be removed in:** Before Go 1.17 is released.
+| **Rationale:** This rule depends on the ``go`` command, which is very sensitive
+  to the action's environment. It can provide incorrect, non-deterministic information,
+  and it will stop working in Go 1.17 without a fix, since GOPATH mode will likely be
+  removed.
+| **Migration:** Use ``runtime.Version`` to find the Go version. Use the `toolchain
+  API`_ to get other information about the toolchain.
 |
 | **go_tool_library rule**
 | **Deprecated in:** 0.23.0
@@ -66,6 +53,30 @@ Deprecated features
 Removed features
 ----------------
 
+| **All --features and --define flags**
+| **Deprecated in:** 0.23.0
+| **Removed in:** 0.25.0
+| **Rationale:** These flags have been replaced by Starlark build setting flags
+  such as ``--@io_bazel_rules_go//go/config:race``. ``--features`` and ``--define``
+  flags do not trigger configuration changes, and they won't work with
+  ``config_setting`` or ``select``.
+| **Migration:** When invoking Bazel, use flags like
+  ``--@io_bazel_rules_go//go/config:race`` instead of ``--features=race``.
+|
+| **go_rule wrapper**
+| **Deprecated in:** 0.21.0
+| **Removed in:** 0.25.0
+| **Rationale:** A Bazel compatibility change, possibly
+  ``--incompatible_remap_main_repo``, changed how default labels are interpreted
+  in rule definitions. Labels without explicit workspace names are now
+  considered to be inside the workspace of the file containing the call
+  to ``rule``. When ``go_rule`` is used, that's ``@io_bazel_rules_go``, which
+  is probably unexpected and unwanted for most users.
+| **Migration:** Instead of using ``go_rule``, use the native ``rule``. Add a
+  toolchain dependency of type ``@io_bazel_rules_go//go:toolchain``. Add a label
+  attribute named ``_go_context_data`` that defaults to
+  ``@io_bazelrules_go//:go_context_data``.
+|
 | **objc = True and related attributes**
 | **Deprecated in:** 0.19.0
 | **Removed in:** 0.20.0
