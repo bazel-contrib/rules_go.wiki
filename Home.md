@@ -4,3 +4,4 @@
 * [[Release process]]
 * [[Roadmap]]
 * [[Updating dependencies]]
+* [[gopackagesdriver support (gopls support)]]
