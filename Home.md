@@ -4,4 +4,4 @@
 * [[Release process]]
 * [[Roadmap]]
 * [[Updating dependencies]]
-* [[gopackagesdriver support (gopls support)]]
+* [Editor setup (gopls support)](./Editor-setup)
