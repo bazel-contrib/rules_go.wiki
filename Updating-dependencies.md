@@ -44,9 +44,7 @@ To update a repository rule, we need to 1) use a new commit and 2) generate or u
 
 ```
 git clone https://github.com/golang/protobuf a
-cd a
-rm -rf .git
-cd ..
+rm -rf a/.git
 ```
 
 * Copy `a` to `b` and run Gazelle there. Some rules require additional arguments to be passed to Gazelle. These are noted in comments.
@@ -58,10 +56,12 @@ gazelle -repo_root . -go_prefix github.com/golang/protobuf -proto disable_global
 cd ..
 ```
 
-* Create a patch with the differences between `a` and `b`. Write this into `third_party` with the suffix `-gazelle.patch`.
+* Create a patch with the differences between `a` and `b`, setting the diff timestamp to a fixed date. Write this into `third_party` with the suffix `-gazelle.patch`.
 
 ```
-diff -urN a b >rules_go/third_party/com_github_golang_protobuf-gazelle.patch
+diff -urN a b | \
+  sed -E 's/^(\+\+\+ .*)20..-..-.. ..:..:............ -....$/\12000-01-01 00:00:00.000000000 -0000/g' \
+>rules_go/third_party/com_github_golang_protobuf-gazelle.patch
 ```
 
 * Sometimes, you'll need to apply old patches and make additional changes. Copy `b` to `c`, apply the old patch, make any necessary changes, then replace the old patch with a new one.
