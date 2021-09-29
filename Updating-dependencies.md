@@ -20,6 +20,33 @@ The next best option is usually `git_repository` with a specific `commit`. This 
 
 ### How to update
 
+The tool `//go/tools/releaser` automates the process of updating dependencies.
+
+To update a specific dependency:
+
+```
+bazel run //go/tools/releaser -- upgrade-dep org_golang_x_tools
+```
+
+To update all updateable dependencies:
+
+```
+bazel run //go/tools/releaser -- upgrade-dep all
+```
+
+This does the following for each upgraded dependency:
+
+* Finds the repository in repositories.bzl by reading `# releaser:upgrade-dep org repo` directives.
+* Looks up the highest version.
+* Downloads an archive for that version.
+* Uploads the archive to mirror.bazel.build unless `-mirror=false` was set. This requires authorization.
+* Regenerates each patch in `//third_party`, either by applying the old patch or by running a command from a `# releaser:patch-cmd` directive. Patch timestamps are santized to reduce churn.
+* Updates declarations in `WORKSPACE` and `repositories.bzl`.
+
+After running `releaser`, you'll still need to confirm tests are passing, then commit the changes and send a PR.
+
+### Manual steps for updating a repository
+
 To update a repository rule, we need to 1) use a new commit and 2) generate or update patches. Let's take `com_github_golang_protobuf` as an example, since it has multiple patches.
 
 * Find the latest commit or tag for the repository using the guidelines above. Let's say we found `aa810b61a9c79d51363740d207bb46cf8e620ed5`.
