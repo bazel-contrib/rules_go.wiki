@@ -6,6 +6,11 @@ expose package data. Configuring the rules_go's packages driver is simple.
 ## 1. `gopls`
 `gopls >= v0.6.10` ([released on Apr 13th 2021](https://github.com/golang/tools/releases/tag/gopls%2Fv0.6.10)) is required.
 
+Install it in your path. If you have $GOBIN in your PATH, this should do the trick:
+```
+$ go install golang.org/x/tools/gopls@v0.7.2
+```
+
 If you are using Visual Studio Code, it should have been automatically updated by now.
 
 ## 2. Launcher script
