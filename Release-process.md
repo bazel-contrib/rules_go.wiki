@@ -7,7 +7,7 @@
 * Run the releaser tool:
 
 ```
-bazel run //go/tools/releaser -- prepare -rnote=$rnotes -version=$version -githubtoken=$githubtoken
+bazel run //go/tools/releaser -- prepare -rnotes=$rnotes -version=$version -githubtoken=$githubtoken
 ```
 
 where `$rnotes` is the release notes file, `$version` is the version to prepare (of the form `v1.2.4`), and `$githubtoken` is either a GitHub personal access token or the name of a file containing one.
