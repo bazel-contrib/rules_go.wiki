@@ -25,6 +25,28 @@ exec bazel run -- @io_bazel_rules_go//go/tools/gopackagesdriver "${@}"
 You might want to replace `github.com/my/mypkg` with your package. When first opening
 a file in the workspace, give the driver some time to load.
 
+### Neovim
+
+```lua
+nvim_lsp.gopls.setup {
+  on_attach = on_attach,
+  settings = {
+    gopls = {
+      env = {
+        GOPACKAGESDRIVER = './tools/gopackagesdriver.sh'
+      },
+      directoryFilters = {
+        "-bazel-bin",
+        "-bazel-out",
+        "-bazel-testlogs",
+        "-bazel-mypkg",
+      },
+      ...
+    },
+  },
+}
+```
+
 ### Visual Studio Code
 In the `.vscode/settings.json` of your workspace, add the following:
 ```json
