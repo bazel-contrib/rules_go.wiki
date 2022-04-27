@@ -4,14 +4,18 @@
 1. Decide on a new version number. The first digit should be zero until we decide we're stable enough to be 1.0. The API has been stable for a while, but we should identify any API tech debt that needs to be deleted before committing to long-term stability. The second digit should be incremented (and the third digit set to 0) for releases from `master` with new features. The third digit should be incremented for bugfix releases (generally these are cherry-picks on top of an older release).
 1. In `go/def.bzl`, commit a change setting `RULES_GO_VERSION` to the new version. For minor releases, this change should be on the master branch.
 1. Write release notes as a Markdown file. Don't include the `WORKSPACE` boilerplate section for now.
+1. Send a pull request and use the release notes as the description (e.g., #3049).
+
+For rules_go maintainers only:
+1. Review and merge the pull request created in Step 5 above.
 1. Generate a personal access token on Github. Remember to give the token permission to write packages.
-1. Run the releaser tool:
+1. Run the releaser tool on a revision that include changes the pull request created above:
 
 ```
 bazel run //go/tools/releaser -- prepare -rnotes=$rnotes -version=$version -githubtoken=$githubtoken
 ```
 
-where `$rnotes` is the release notes file, `$version` is the version to prepare (of the form `v1.2.4`), and `$githubtoken` is either a GitHub personal access token or the name of a file containing one.
+where `$rnotes` is the release notes file, `$version` is the version to prepare (of the form `v1.2.4`), and `$githubtoken` is either a GitHub personal access token or the name of a file containing one. If you are not a Google empoloyee, you need to pass `-mirror=false`.
 
 This command does the following.
 
@@ -26,6 +30,7 @@ After these steps are completed successfully, the releaser tool should prompt yo
 
 After the release is complete:
 
+* If you passed `-mirror=false` to the releaser tool, you need to ask a Google employee in Bazel team to upload the archives for new rules_go and its dependencies versions to mirror.bazel.build.
 * Add an announcement to the top of README.rst and update WORKSPACE boilerplate.
 * Update Gazelle to use the new version.
 
