@@ -9,6 +9,7 @@
 For rules_go maintainers only:
 1. Review and merge the pull request created in Step 5 above.
 1. Generate a personal access token on Github. Remember to give the token permission to write packages.
+1. Set the `origin` of your local repository to git@github.com:bazelbuild/rules_go.git
 1. Run the releaser tool on a revision that include changes the pull request created above:
 
 ```
