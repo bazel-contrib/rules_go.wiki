@@ -2,7 +2,7 @@
 
 1. [Update dependencies to their latest release.](https://github.com/bazelbuild/rules_go/wiki/Updating-dependencies)
 1. Decide on a new version number. The first digit should be zero until we decide we're stable enough to be 1.0. The API has been stable for a while, but we should identify any API tech debt that needs to be deleted before committing to long-term stability. The second digit should be incremented (and the third digit set to 0) for releases from `master` with new features. The third digit should be incremented for bugfix releases (generally these are cherry-picks on top of an older release).
-1. In `go/def.bzl`, commit a change setting `RULES_GO_VERSION` to the new version. For minor releases, this change should be on the master branch.
+1. Commit a change that sets `RULES_GO_VERSION` in `go/def.bzl` and `version` in `MODULE.bazel` to the new version. For minor releases, this change should be on the master branch.
 1. Write release notes as a Markdown file. Don't include the `WORKSPACE` boilerplate section for now.
 1. Send a pull request and use the release notes as the description (e.g., #3049).
 
