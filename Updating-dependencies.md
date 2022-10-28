@@ -25,13 +25,13 @@ The tool `//go/tools/releaser` automates the process of updating dependencies.
 To update a specific dependency:
 
 ```
-bazel run //go/tools/releaser -- upgrade-dep org_golang_x_tools
+bazel run //go/tools/releaser -- upgrade-dep -mirror=false org_golang_x_tools
 ```
 
 To update all updateable dependencies:
 
 ```
-bazel run //go/tools/releaser -- upgrade-dep all
+bazel run //go/tools/releaser -- upgrade-dep -mirror=false all
 ```
 
 This does the following for each upgraded dependency:
@@ -39,11 +39,11 @@ This does the following for each upgraded dependency:
 * Finds the repository in repositories.bzl by reading `# releaser:upgrade-dep org repo` directives.
 * Looks up the highest version.
 * Downloads an archive for that version.
-* Uploads the archive to mirror.bazel.build unless `-mirror=false` was set. This requires authorization.
+* Uploads the archive to mirror.bazel.build unless `-mirror=false` was set. This requires authorization, which only Google employees have.
 * Regenerates each patch in `//third_party`, either by applying the old patch or by running a command from a `# releaser:patch-cmd` directive. Patch timestamps are santized to reduce churn.
 * Updates declarations in `WORKSPACE` and `repositories.bzl`.
 
-After running `releaser`, you'll still need to confirm tests are passing, then commit the changes and send a PR.
+After running `releaser`, you'll still need to confirm tests are passing, then commit the changes and send a PR. If `-mirror=false` is set, you need to create mirror request [here](https://github.com/bazelbuild/bazel/issues/new?assignees=&labels=mirror+request%2Ctype%3A+process%2CP2%2Cteam-OSS&template=mirror_request.yml&title=%5BMirror%5D+) to upload the archives to mirror.bazel.build.
 
 ### Manual steps for updating a repository
 
