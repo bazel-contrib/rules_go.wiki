@@ -56,7 +56,6 @@ In the `.vscode/settings.json` of your workspace, add the following:
     "GOPACKAGESDRIVER": "${workspaceFolder}/tools/gopackagesdriver.sh"
   },
   "go.enableCodeLens": {
-    "references": false,
     "runtest": false
   },
   "gopls": {
