@@ -31,7 +31,7 @@ After these steps are completed successfully, the releaser tool should prompt yo
 After the release is complete:
 
 * If you passed `-mirror=false` to the releaser tool, you need to ask a Google employee in Bazel team to upload the archives for new rules_go and its dependencies versions to mirror.bazel.build by filing an [mirror request issue](https://github.com/bazelbuild/bazel/issues/new/choose).
-* Add an announcement to the top of README.rst and update WORKSPACE boilerplate.
+* Add an announcement to the top of README.rst and update WORKSPACE and `examples/basic-gazelle/WORKSPACE` boilerplate.
 * Update Gazelle to use the new version.
 
 ## Patch releases (0.X.Y)
