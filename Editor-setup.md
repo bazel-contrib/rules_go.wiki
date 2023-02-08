@@ -134,6 +134,23 @@ Here is a sample `.sublime-project`:
 }
 ```
 
+### Helix Editor
+Here is a sample `.helix/languages.toml`:
+```toml
+[[language]]
+name = "go"
+
+[language.config]
+env = { GOPACKAGESDRIVER = './tools/gopackagesdriver.sh' }
+gofumpt     = true
+staticcheck = true
+local = "github.com/my/mypkg"
+directoryFilters = ["-bazel-bin","-bazel-out","-bazel-testlogs","-bazel-mypkg"]
+usePlaceholders = true
+semanticTokens = true
+codelenses = {gc_details=false, generate=false, regenerate_cgo=false, tidy=false, upgrade_dependency=false, vendor=false}
+```
+
 # Environment variables
 The package driver has a few environment configuration variables, although most won't
 need to configure them:
