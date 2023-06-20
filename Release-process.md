@@ -4,6 +4,7 @@
 1. Decide on a new version number. The first digit should be zero until we decide we're stable enough to be 1.0. The API has been stable for a while, but we should identify any API tech debt that needs to be deleted before committing to long-term stability. The second digit should be incremented (and the third digit set to 0) for releases from `master` with new features. The third digit should be incremented for bugfix releases (generally these are cherry-picks on top of an older release).
 1. Commit a change that sets `RULES_GO_VERSION` in `go/def.bzl` and `version` in `MODULE.bazel` to the new version. For minor releases, this change should be on the master branch.
 1. Send a pull request. (No need to write detailed release notes; Just document the major changes in the PR, or let the maintainers handle it)
+1. Test the release candidate in Uber's Go monorepo (if you are not a Uber employee, feel free to get help from one of them)
 
 For rules_go maintainers only:
 1. Review and merge the pull request created in Step 4 above.
