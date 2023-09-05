@@ -25,7 +25,7 @@ This command does the following.
 * Creates an archive zip file from the tip of the local release branch.
 * Creates or updates a draft GitHub release with the given release notes. `http_archive` boilerplate is generated and appended to the release notes.
 * Uploads and attaches the release archive to the GitHub release.
-* Uploads the release archive to mirror.bazel.build. If the file already exists, it may be manually removed with `gsutil rm gs://bazel-mirror/<github-url>` or manually updated with `gsutil cp <file> gs://bazel-mirror/<github-url>`. This step requires write access to `bazel-mirror`. It may be skipped by setting `-mirror=false`.
+* Request mirroring the release archive to mirror.bazel.build by filing a request in [Bazel Github Issue](https://github.com/bazelbuild/bazel/issues/new/choose)
 
 After these steps are completed successfully, the releaser tool should prompt you to check that CI passes on the release branch, then review and publish the GitHub release.
 
