@@ -14,7 +14,16 @@ $ go install golang.org/x/tools/gopls@v0.7.2
 If you are using Visual Studio Code, it should have been automatically updated by now.
 
 ## 2. Launcher script
-Create a launcher script, say `tools/gopackagesdriver.sh`:
+Create a launcher script, say `tools/gopackagesdriver.sh`. If your repo is loading `rules_go` in its MODULE.bazel, give it these contents:
+
+```bash
+#!/usr/bin/env bash
+# See https://github.com/bazelbuild/rules_go/wiki/Editor-setup#3-editor-setup
+exec bazel run -- @rules_go//go/tools/gopackagesdriver "${@}"
+```
+
+If your repo is still loading `rules_go` in the WORKSPACE file:
+
 ```bash
 #!/usr/bin/env bash
 # See https://github.com/bazelbuild/rules_go/wiki/Editor-setup#3-editor-setup
@@ -49,7 +58,54 @@ nvim_lsp.gopls.setup {
 ```
 
 ### Visual Studio Code
-In the `.vscode/settings.json` of your workspace, add the following:
+In the `.vscode/settings.json` of your workspace, you'll need to one of the two following JSON blobs, depending on if your repo is using MODULE.bazel or WORKSPACE to load rules_go (the difference is in the `go.goroot`). Also, for both of these, you should need to edit two lines:
+
+1. In `build.directoryFilters` replace `mypkg` in `bazel-mypkg` with your repo's module name.
+2  In `formatting.local`, replace the import path there with the import path of your repo's code.
+
+If you're using MODULE.bazel, use a JSON blob like:
+
+```jsonc
+{
+  // Settings for go/bazel are based on editor setup instructions at
+  // https://github.com/bazelbuild/rules_go/wiki/Editor-setup#visual-studio-code
+  "go.goroot": "${workspaceFolder}/bazel-${workspaceFolderBasename}/external/rules_go~~go_sdk~mtganalysis__download_0/",
+  "go.toolsEnvVars": {
+    "GOPACKAGESDRIVER": "${workspaceFolder}/tools/gopackagesdriver.sh"
+  },
+  "go.enableCodeLens": {
+    "runtest": false
+  },
+  "gopls": {
+    "build.directoryFilters": [
+      "-bazel-bin",
+      "-bazel-out",
+      "-bazel-testlogs",
+      "-bazel-mypkg",
+    ],
+    "formatting.gofumpt": true,
+    "formatting.local": "github.com/my/mypkg",
+    "ui.completion.usePlaceholders": true,
+    "ui.semanticTokens": true,
+    "ui.codelenses": {
+      "gc_details": false,
+      "regenerate_cgo": false,
+      "generate": false,
+      "test": false,
+      "tidy": false,
+      "upgrade_dependency": false,
+      "vendor": false
+    },
+  },
+  "go.useLanguageServer": true,
+  "go.buildOnSave": "off",
+  "go.lintOnSave": "off",
+  "go.vetOnSave": "off",
+}
+```
+
+If your repo is using WORKSPACE to load `rules_go`, use this json blob:
+
 ```jsonc
 {
   // Settings for go/bazel are based on editor setup instructions at
