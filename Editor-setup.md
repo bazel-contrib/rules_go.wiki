@@ -17,6 +17,7 @@ If you are using Visual Studio Code, it should have been automatically updated b
 Create a launcher script, say `tools/gopackagesdriver.sh`:
 ```bash
 #!/usr/bin/env bash
+# See https://github.com/bazelbuild/rules_go/wiki/Editor-setup#3-editor-setup
 exec bazel run -- @io_bazel_rules_go//go/tools/gopackagesdriver "${@}"
 ```
 
@@ -49,8 +50,10 @@ nvim_lsp.gopls.setup {
 
 ### Visual Studio Code
 In the `.vscode/settings.json` of your workspace, add the following:
-```json
+```jsonc
 {
+  // Settings for go/bazel are based on editor setup instructions at
+  // https://github.com/bazelbuild/rules_go/wiki/Editor-setup#visual-studio-code
   "go.goroot": "${workspaceFolder}/bazel-${workspaceFolderBasename}/external/go_sdk",
   "go.toolsEnvVars": {
     "GOPACKAGESDRIVER": "${workspaceFolder}/tools/gopackagesdriver.sh"
