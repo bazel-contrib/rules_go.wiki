@@ -58,7 +58,7 @@ nvim_lsp.gopls.setup {
 ```
 
 ### Visual Studio Code
-In the `.vscode/settings.json` of your workspace, you'll need to one of the two following JSON blobs, depending on if your repo is using MODULE.bazel or WORKSPACE to load rules_go (the difference is in the `go.goroot`). Also, for both of these, you should need to edit two lines:
+In the `.vscode/settings.json` of your workspace, you'll need to one of the two following JSON blobs, depending on if your repo is using MODULE.bazel or WORKSPACE to load rules_go (the difference is in the `go.goroot`). Also, for both of these, you'll need to edit two lines:
 
 1. In `build.directoryFilters` replace `mypkg` in `bazel-mypkg` with your repo's module name.
 2  In `formatting.local`, replace the import path there with the import path of your repo's code.
