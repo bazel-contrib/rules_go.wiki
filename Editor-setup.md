@@ -196,9 +196,6 @@ Here is a sample `.sublime-project`:
 ### Helix Editor
 Here is a sample `.helix/languages.toml`:
 ```toml
-[[language]]
-name = "go"
-
 [language-server.gopls.config]
 env = { GOPACKAGESDRIVER = './tools/gopackagesdriver.sh' }
 gofumpt     = true
