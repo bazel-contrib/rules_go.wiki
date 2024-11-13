@@ -199,7 +199,7 @@ Here is a sample `.helix/languages.toml`:
 [[language]]
 name = "go"
 
-[language.config]
+[language-server.gopls.config]
 env = { GOPACKAGESDRIVER = './tools/gopackagesdriver.sh' }
 gofumpt     = true
 staticcheck = true
