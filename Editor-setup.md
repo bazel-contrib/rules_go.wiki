@@ -58,18 +58,19 @@ nvim_lsp.gopls.setup {
 ```
 
 ### Visual Studio Code
-In the `.vscode/settings.json` of your workspace, you'll need to one of the two following JSON blobs, depending on if your repo is using MODULE.bazel or WORKSPACE to load rules_go (the difference is in the `go.goroot`). Also, for both of these, you'll need to edit two lines:
+In the `.vscode/settings.json` of your workspace, you'll need to one of the two following JSON blobs, depending on if your repo is using MODULE.bazel or WORKSPACE to load rules_go (the difference is in the `go.goroot`). Also, for both of these, you'll need to edit some of the lines.
 
-1. In `build.directoryFilters` replace `mypkg` in `bazel-mypkg` with your repo's module name.
+If you're using MODULE.bazel, use a JSON blob like this, after editing the following three lines:
+
+1. In `build.directoryFilters` replace `mypkg` in `bazel-mypkg` with your repo's workspace name.
 2. In `formatting.local` replace the import path there with the import path of your repo's code.
-
-If you're using MODULE.bazel, use a JSON blob like:
+3. In `go.goroot`, replace `mymodule` with the name of your root module.
 
 ```jsonc
 {
   // Settings for go/bazel are based on editor setup instructions at
   // https://github.com/bazelbuild/rules_go/wiki/Editor-setup#visual-studio-code
-  "go.goroot": "${workspaceFolder}/bazel-${workspaceFolderBasename}/external/rules_go~~go_sdk~${workspaceFolderBasename}__download_0/",
+  "go.goroot": "${workspaceFolder}/bazel-${workspaceFolderBasename}/external/rules_go~~go_sdk~mymodule__download_0/",
   "go.toolsEnvVars": {
     "GOPACKAGESDRIVER": "${workspaceFolder}/tools/gopackagesdriver.sh"
   },
@@ -104,7 +105,10 @@ If you're using MODULE.bazel, use a JSON blob like:
 }
 ```
 
-If your repo is using WORKSPACE to load `rules_go`, use this json blob:
+If your repo is using WORKSPACE to load `rules_go`, use a JSON blob like this, after editing the following two lines:
+
+1. In `build.directoryFilters` replace `mypkg` in `bazel-mypkg` with your repo's workspace name.
+2. In `formatting.local` replace the import path there with the import path of your repo's code.
 
 ```jsonc
 {
