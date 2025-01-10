@@ -60,17 +60,20 @@ nvim_lsp.gopls.setup {
 ### Visual Studio Code
 In the `.vscode/settings.json` of your workspace, you'll need to one of the two following JSON blobs, depending on if your repo is using MODULE.bazel or WORKSPACE to load rules_go (the difference is in the `go.goroot`). Also, for both of these, you'll need to edit some of the lines.
 
+#### Bzlmod (MODULE.bazel file)
 If you're using MODULE.bazel, use a JSON blob like this, after editing the following three lines:
 
 1. In `build.directoryFilters` replace `mypkg` in `bazel-mypkg` with your repo's workspace name.
 2. In `formatting.local` replace the import path there with the import path of your repo's code.
 3. In `go.goroot`, replace `mymodule` with the name of your root module.
 
+**NOTE:** The example below assumes you are using Bazel v8.0.0 or greater (or have the `--incompatible_use_plus_in_repo_names` flag enabled). If you are using an earlier version of Bazel (without that flag enabled), use this value for `go.goroot` instead: `${workspaceFolder}/bazel-${workspaceFolderBasename}/external/rules_go~~go_sdk~mymodule__download_0/`.
+
 ```jsonc
 {
   // Settings for go/bazel are based on editor setup instructions at
   // https://github.com/bazelbuild/rules_go/wiki/Editor-setup#visual-studio-code
-  "go.goroot": "${workspaceFolder}/bazel-${workspaceFolderBasename}/external/rules_go~~go_sdk~mymodule__download_0/",
+  "go.goroot": "${workspaceFolder}/bazel-${workspaceFolderBasename}/external/rules_go++go_sdk+mymodule__download_0/",
   "go.toolsEnvVars": {
     "GOPACKAGESDRIVER": "${workspaceFolder}/tools/gopackagesdriver.sh"
   },
@@ -105,6 +108,7 @@ If you're using MODULE.bazel, use a JSON blob like this, after editing the follo
 }
 ```
 
+#### Pre-Bzlmod (WORKSPACE file)
 If your repo is using WORKSPACE to load `rules_go`, use a JSON blob like this, after editing the following two lines:
 
 1. In `build.directoryFilters` replace `mypkg` in `bazel-mypkg` with your repo's workspace name.
