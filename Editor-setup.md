@@ -42,6 +42,11 @@ nvim_lsp.gopls.setup {
   on_attach = on_attach,
   settings = {
     gopls = {
+      workspaceFiles = {
+        "**/BUILD",
+        "**/WORKSPACE",
+        "**/*.{bzl,bazel}",
+      },
       env = {
         GOPACKAGESDRIVER = './tools/gopackagesdriver.sh'
       },
@@ -81,6 +86,11 @@ If you're using MODULE.bazel, use a JSON blob like this, after editing the follo
     "runtest": false
   },
   "gopls": {
+    "build.workspaceFiles": [
+      "**/BUILD",
+      "**/WORKSPACE",
+      "**/*.{bzl,bazel}",
+    ],
     "build.directoryFilters": [
       "-bazel-bin",
       "-bazel-out",
@@ -126,6 +136,11 @@ If your repo is using WORKSPACE to load `rules_go`, use a JSON blob like this, a
     "runtest": false
   },
   "gopls": {
+    "build.workspaceFiles": [
+      "**/BUILD",
+      "**/WORKSPACE",
+      "**/*.{bzl,bazel}",
+    ],
     "build.directoryFilters": [
       "-bazel-bin",
       "-bazel-out",
@@ -171,6 +186,11 @@ Here is a sample `.sublime-project`:
         "command": ["~/go/bin/gopls"],
         "selector": "source.go",
         "settings": {
+          "gopls.workspaceFiles": [
+            "**/BUILD",
+            "**/WORKSPACE",
+            "**/*.{bzl,bazel}",
+          ],
           "gopls.directoryFilters": [
             "-bazel-bin",
             "-bazel-out",
@@ -206,6 +226,7 @@ Here is a sample `.helix/languages.toml`:
 ```toml
 [language-server.gopls.config]
 env = { GOPACKAGESDRIVER = './tools/gopackagesdriver.sh' }
+workspaceFiles = ["**/BUILD", "**/WORKSPACE", "**/*.{bzl,bazel}"]
 gofumpt     = true
 staticcheck = true
 local = "github.com/my/mypkg"
