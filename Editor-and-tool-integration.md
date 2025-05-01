@@ -1,5 +1,3 @@
-**NOTE:** This is a design document for building editor and tool integration. For instructions on setting up editors for Bazel+Go projects, see [Editor setup](https://github.com/bazelbuild/rules_go/wiki/Editor-setup).
-
 ## Overview
 
 Bazel users should be able to edit Go source with the full support of editors just as users of the Go command (`go build`, etc.) are able to.
