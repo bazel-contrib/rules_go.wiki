@@ -236,6 +236,27 @@ semanticTokens = true
 codelenses = {gc_details=false, generate=false, regenerate_cgo=false, tidy=false, upgrade_dependency=false, vendor=false}
 ```
 
+### Zed
+
+In `.zed/settings.json` (top right-hand hamburger menu -> "Open Project Settings")
+
+```jsonc
+{
+  "lsp": {
+    "gopls": {
+      "binary": {
+        "env": {
+          // See https://github.com/bazel-contrib/rules_go/wiki/Editor-setup
+          "GOPACKAGESDRIVER": "./tools/gopackagesdriver.sh"
+        }
+      }
+    }
+  }
+}
+```
+
+Other Go-related settings at https://zed.dev/docs/languages/go
+
 # Environment variables
 The package driver has a few environment configuration variables, although most won't
 need to configure them:
