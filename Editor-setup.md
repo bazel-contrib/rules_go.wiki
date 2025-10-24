@@ -225,15 +225,18 @@ Here is a sample `.sublime-project`:
 Here is a sample `.helix/languages.toml`:
 ```toml
 [language-server.gopls.config]
-env = { GOPACKAGESDRIVER = './tools/gopackagesdriver.sh' }
-workspaceFiles = ["**/BUILD", "**/WORKSPACE", "**/*.{bzl,bazel}"]
-gofumpt     = true
-staticcheck = true
-local = "github.com/my/mypkg"
-directoryFilters = ["-bazel-bin","-bazel-out","-bazel-testlogs","-bazel-mypkg"]
-usePlaceholders = true
-semanticTokens = true
-codelenses = {gc_details=false, generate=false, regenerate_cgo=false, tidy=false, upgrade_dependency=false, vendor=false}
+"build.workspaceFiles" = ["**/BUILD", "**/WORKSPACE", "**/*.{bzl,bazel}"]
+"build.directoryFilters" = [
+  "-bazel-bin",
+  "-bazel-out",
+  "-bazel-testlogs",
+  "-bazel-mypkg",
+]
+"formatting.gofumpt" = true
+"formatting.local" = "github.com/my/mypkg"
+"ui.completion.usePlaceholders" = true
+"ui.semanticTokens" = true
+"ui.codelenses" = { gc_details = false, generate = false, regenerate_cgo = false, test = false, tidy = false, upgrade_dependency = false, vendor = false }
 ```
 
 ### Zed
