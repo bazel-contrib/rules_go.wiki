@@ -78,7 +78,7 @@ If you're using MODULE.bazel, use a JSON blob like this, after editing the follo
 {
   // Settings for go/bazel are based on editor setup instructions at
   // https://github.com/bazelbuild/rules_go/wiki/Editor-setup#visual-studio-code
-  "go.goroot": "${workspaceFolder}/bazel-${workspaceFolderBasename}/external/rules_go++go_sdk+mymodule__download_0/",
+  "go.goroot": "${workspaceFolder}/bazel-${workspaceFolderBasename}/external/external/rules_go++go_sdk+go_sdk/",
   "go.toolsEnvVars": {
     "GOPACKAGESDRIVER": "${workspaceFolder}/tools/gopackagesdriver.sh"
   },
@@ -128,7 +128,7 @@ If your repo is using WORKSPACE to load `rules_go`, use a JSON blob like this, a
 {
   // Settings for go/bazel are based on editor setup instructions at
   // https://github.com/bazelbuild/rules_go/wiki/Editor-setup#visual-studio-code
-  "go.goroot": "${workspaceFolder}/bazel-${workspaceFolderBasename}/external/go_sdk",
+  "go.goroot": "${workspaceFolder}/bazel-${workspaceFolderBasename}/external/rules_go++go_sdk+go_sdk/",
   "go.toolsEnvVars": {
     "GOPACKAGESDRIVER": "${workspaceFolder}/tools/gopackagesdriver.sh"
   },
