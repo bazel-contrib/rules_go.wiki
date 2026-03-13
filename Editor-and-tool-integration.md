@@ -20,11 +20,11 @@ This document is a design for a new gopackagesdriver binary that integrates Baze
 
 The driver must be built and installed in `PATH` or named explicitly with the `GOPACKAGESDRIVER` environment variable.
 
-The configuration is passed to the driver as a JSON [`packages.driverRequest`](https://github.com/golang/tools/blob/e9bb7d36c0606a2c422dffe30db7d628ebeb9302/go/packages/external.go#L31) object written on stdin.
+The configuration is passed to the driver as a JSON [`packages.DriverRequest`](https://pkg.go.dev/golang.org/x/tools/go/packages#DriverRequest) object written on stdin.
 
 ```go
-// driverRequest is used to provide the portion of Load's Config that is needed by a driver.
-type driverRequest struct {
+// DriverRequest is used to provide the portion of Load's Config that is needed by a driver.
+type DriverRequest struct {
 	Mode LoadMode `json:"mode"`
 	// Env specifies the environment the underlying build system should be run in.
 	Env []string `json:"env"`
@@ -42,10 +42,10 @@ The list of targets is passed to the driver as a list of command line arguments 
 
 The command line arguments may also include queries that start with `file=`. For such a query, the driver should return the package that includes the given source file.
 
-The driver should print results on stdout as a JSON [`packages.driverResponse`](https://github.com/golang/tools/blob/e9bb7d36c0606a2c422dffe30db7d628ebeb9302/go/packages/packages.go#L177) object.
+The driver should print results on stdout as a JSON [`packages.DriverResponse`](https://pkg.go.dev/golang.org/x/tools/go/packages#DriverResponse) object.
 
 ```go
-// driverResponse contains the results for a driver query.
+// DriverResponse contains the results for a driver query.
 type driverResponse struct {
 	// Sizes, if not nil, is the types.Sizes to use when type checking.
 	Sizes *types.StdSizes
