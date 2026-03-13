@@ -46,7 +46,7 @@ The driver should print results on stdout as a JSON [`packages.DriverResponse`](
 
 ```go
 // DriverResponse contains the results for a driver query.
-type driverResponse struct {
+type DriverResponse struct {
 	// Sizes, if not nil, is the types.Sizes to use when type checking.
 	Sizes *types.StdSizes
 
