@@ -1,38 +1,47 @@
+Releases are cut by GitHub Actions: pushing a tag of the form `vX.Y.Z` triggers the [Release workflow](https://github.com/bazel-contrib/rules_go/blob/master/.github/workflows/release.yaml), which creates the GitHub release and then opens a pull request against the [Bazel Central Registry](https://github.com/bazelbuild/bazel-central-registry).
+
+## What the automation does
+
+When a `vX.Y.Z` tag is pushed:
+
+1. The **Release** workflow (based on [`release_ruleset.yaml`](https://github.com/bazel-contrib/.github/blob/main/.github/workflows/release_ruleset.yaml)) checks out the tag.
+2. [`release_prep.sh`](https://github.com/bazel-contrib/rules_go/blob/master/.github/workflows/release_prep.sh) creates `rules_go-vX.Y.Z.zip` with `git archive` from the tag and generates the release notes boilerplate: the `MODULE.bazel` snippet and the `WORKSPACE` snippet with the archive's SHA-256 and the latest stable Go version for `go_register_toolchains`.
+3. The workflow publishes the GitHub release with that boilerplate plus an auto-generated "What's Changed" changelog, and attaches the archive together with provenance attestations (`*.intoto.jsonl`).
+4. The **Publish to BCR** workflow then generates a BCR entry from the [`.bcr/`](https://github.com/bazel-contrib/rules_go/tree/master/.bcr) templates and opens a pull request against the Bazel Central Registry using the org-level `BCR_PUBLISH_TOKEN` secret. The version in the BCR entry is derived from the tag; `MODULE.bazel` in the repo does not need a version bump (Publish to BCR adds a `module_dot_bazel_version.patch` to the entry).
+
 ## Minor releases (0.X.0)
 
-1. Test the release candidate in Uber's Go monorepo (if you are not a Uber employee, feel free to get help from one of them)
-1. Generate a personal access token on GitHub. Remember to give the token permission to write packages.
-1. Set the `origin` of your local repository to git@github.com:bazelbuild/rules_go.git
-1. Run the releaser tool on a revision that includes changes the pull request created above:
+Minor releases are tagged directly on `master`; there is no need to create a release branch (one can always be created later if a patch release requires cherry-picks).
 
-```
-bazel run //go/tools/releaser -- prepare -rnotes=$rnotes -version=$version -githubtoken=$githubtoken
-```
+1. Test the release candidate in Uber's Go monorepo (if you are not an Uber employee, feel free to get help from one of them).
+1. Pick a commit on `master` that is green on [Buildkite](https://buildkite.com/bazel/rules-go-golang).
+1. Tag that commit and push the tag:
 
-where `$rnotes` is the release notes file, `$version` is the version to prepare (of the form `v1.2.4`), and `$githubtoken` is either a GitHub personal access token or the name of a file containing one. If you are not a Google employee, you need to pass `-mirror=false`.
+   ```
+   git tag v0.X.0 <commit>
+   git push origin v0.X.0
+   ```
 
-This command does the following.
-
-* Creates the release branch if it doesn't exist locally. Release branches have names like "release-X.Y" where X and Y are the major and minor version numbers.
-* Creates an archive zip file from the tip of the local release branch.
-* Creates or updates a draft GitHub release with the given release notes. `http_archive` boilerplate is generated and appended to the release notes.
-* Uploads and attaches the release archive to the GitHub release.
-
-After these steps are completed successfully, the releaser tool should prompt you to check that CI passes on the release branch, then review and publish the GitHub release.
-
-After the release is complete:
-
-* Request mirroring the release archive to mirror.bazel.build by filing a request in [Bazel Github Issue](https://github.com/bazelbuild/bazel/issues/new/choose)
-* Add an announcement to the top of README.rst and update WORKSPACE and `examples/basic-gazelle/WORKSPACE` boilerplate.
-* Update Gazelle to use the new version.
+1. Watch the **Release** workflow under the repository's [Actions tab](https://github.com/bazel-contrib/rules_go/actions). Once it finishes, review the GitHub release notes and edit them as needed (e.g. add a highlights section at the top). Editing the notes after publication is fine — the boilerplate and archive are already in place.
+1. Verify that the BCR pull request opened by the **Publish to BCR** workflow passes presubmit and gets merged.
 
 ## Patch releases (0.X.Y)
 
-The procedure for minor releases is mostly the same as major releases, with a few important differences.
+The procedure is mostly the same as for minor releases, with a few differences:
 
-* Minor releases are tagged from a release branch, not master. The release branch should have a name like `release-0.10` and should start at a major release tag (like `v0.10.0`).
-  * Commits are cherry-picked to this branch. Review is only needed if there are significant differences with backporting. The branch may be pushed to the origin repo manually.
-  * BuildKite will automatically run CI on pushes to branches in the main repo. Confirm that tests pass at  https://buildkite.com/bazel/rules-go-golang before proceeding.
-* Release notes should contain a list of bug fixes (not normally included in major releases) and WORKSPACE boilerplate.
-* The boilerplate code in README.rst only needs to be updated for the latest release branch. An announcement should be added to README.rst in any case.
-* README.rst is updated on the `master` branch, not on the release branch.
+* Patch releases are tagged from a release branch instead of `master`. If the branch doesn't exist yet, create it from the minor release tag:
+
+  ```
+  git branch release-0.X v0.X.0
+  git push origin release-0.X
+  ```
+
+* Cherry-pick the commits to be released onto the release branch and push it. Review is only needed if there are significant differences with backporting.
+* Confirm that Buildkite CI passes on the release branch at https://buildkite.com/bazel/rules-go-golang, then tag its tip as `v0.X.Y` and push the tag. Everything else happens automatically.
+* Release notes should contain a list of bug fixes (not normally included in minor releases). Add them by editing the published GitHub release; the auto-generated changelog covers the cherry-picked PRs.
+
+## Retrying a failed release
+
+* If the **Release** workflow fails, re-run the failed jobs from the Actions tab. The tag does not need to be re-pushed.
+* If the release was created but the BCR publication failed, manually dispatch the **Publish to BCR** workflow from the Actions tab and enter the tag name. This can also be used to re-publish an entry after fixing the `.bcr/` templates (see the `templates_ref` input of the underlying [publish-to-bcr workflow](https://github.com/bazel-contrib/publish-to-bcr/blob/main/.github/workflows/publish.yaml)).
+* Tags are immutable, so if necessary, a new patch version has to be tagged and released when releasing failed.
